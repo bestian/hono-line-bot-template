@@ -122,6 +122,28 @@ curl -X POST https://YOUR-WORKER-URL/webhook \
 
 > 注意：上述 `events` 為空陣列時 Worker 會回 `200 OK`。若塞入假的 `replyToken` 真的呼叫 Reply API，LINE 會回 400，Worker 端則回 `502 LINE API error`。
 
+### 進階擴充：Workers AI / D1 / R2
+
+`wrangler.jsonc` 底部已預先放了三組註解掉的 binding，未來想長大時直接取消註解即可。常見搭配場景：
+
+| 服務 | 在 LINE bot 的典型用途 | 文件 |
+| --- | --- | --- |
+| **Workers AI** | 用 LLM 生成回覆、做意圖分類、翻譯、影像辨識 | <https://developers.cloudflare.com/workers-ai/> |
+| **D1**（SQLite） | 儲存對話歷史、使用者偏好、群組設定、配額計數 | <https://developers.cloudflare.com/d1/> |
+| **R2**（物件儲存） | 收使用者上傳的圖片 / 音訊，或快取 LINE content API 抓回的多媒體 | <https://developers.cloudflare.com/r2/> |
+
+啟用後在 Hono 中可直接使用：
+
+```ts
+type Bindings = {
+  LINE_CHANNEL_ACCESS_TOKEN: string
+  LINE_CHANNEL_SECRET: string
+  AI: Ai                     // Workers AI
+  DB: D1Database             // D1
+  BUCKET: R2Bucket           // R2
+}
+```
+
 ---
 
 ## English
@@ -241,3 +263,25 @@ curl -X POST https://YOUR-WORKER-URL/webhook \
 ```
 
 > An empty `events` array returns `200 OK`. If you fake a `replyToken` and actually hit the Reply API, LINE will return 400 and the Worker responds with `502 LINE API error`.
+
+### Growing this template: Workers AI / D1 / R2
+
+The bottom of `wrangler.jsonc` ships with three commented-out bindings — uncomment the one you need. Typical pairings for a LINE bot:
+
+| Service | Typical use in a LINE bot | Docs |
+| --- | --- | --- |
+| **Workers AI** | LLM-generated replies, intent classification, translation, image recognition | <https://developers.cloudflare.com/workers-ai/> |
+| **D1** (SQLite) | Conversation history, user preferences, group settings, quota counters | <https://developers.cloudflare.com/d1/> |
+| **R2** (object storage) | User-uploaded images/audio, or caching media fetched from the LINE content API | <https://developers.cloudflare.com/r2/> |
+
+Once enabled, use them from Hono directly:
+
+```ts
+type Bindings = {
+  LINE_CHANNEL_ACCESS_TOKEN: string
+  LINE_CHANNEL_SECRET: string
+  AI: Ai                     // Workers AI
+  DB: D1Database             // D1
+  BUCKET: R2Bucket           // R2
+}
+```
