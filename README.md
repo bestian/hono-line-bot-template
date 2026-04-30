@@ -32,15 +32,47 @@
 ```bash
 # 1. 安裝依賴
 npm install
-
-# 2. 本機開發（需先建立 .dev.vars，見下節）
-npm run dev
-
-# 3. 部署到 Cloudflare Workers
-npm run deploy
 ```
 
-部署完成後，將顯示的 Worker URL 加上 `/webhook` 路徑（例如 `https://hono-line-bot-template.YOUR-SUBDOMAIN.workers.dev/webhook`）填入 LINE Developers Console 的「Webhook URL」欄位，並啟用 webhook。
+#### 本機開發
+
+前置作業：建立 `.dev.vars` 並填入 LINE 的 Channel access token 與 Channel secret（[詳細說明](#兩個必要的-secret)）。
+
+```bash
+cp .dev.vars.example .dev.vars
+# 編輯 .dev.vars，填入實際值
+
+npm run dev
+```
+
+#### 部署到 Cloudflare Workers
+
+前置作業：
+
+1. **登入 Cloudflare**（首次執行 wrangler 時會自動開瀏覽器要求授權）：
+
+   ```bash
+   npx wrangler login
+   ```
+
+2. **設定兩個 Secret 到 Cloudflare 帳號**（生產環境不會讀 `.dev.vars`）：
+
+   ```bash
+   npx wrangler secret put LINE_CHANNEL_ACCESS_TOKEN
+   npx wrangler secret put LINE_CHANNEL_SECRET
+   ```
+
+   每個指令會提示貼上值，按 Enter 完成。詳見 [兩個必要的 Secret](#兩個必要的-secret) 一節。
+
+   > 注意：Secret 是綁在「已部署的 Worker」上，所以實際上要先 `npm run deploy` 一次才能設定。第一次部署時 secret 還沒設，webhook 會回 `401`；設好後再部署或重新觸發即可。或者可先用 Dashboard 的 Variables and Secrets 頁面預先建立。
+
+3. 部署：
+
+   ```bash
+   npm run deploy
+   ```
+
+部署完成後，將顯示的 Worker URL 加上 `/webhook` 路徑（例如 `https://hono-line-bot-template.YOUR-SUBDOMAIN.workers.dev/webhook`）填入 LINE Developers Console 的「Webhook URL」欄位，並啟用 webhook。可在該頁面按 **Verify** 測試簽章驗證是否通過。
 
 ### 兩個必要的 Secret
 
@@ -174,15 +206,47 @@ A minimal template implementing a LINE Messaging API webhook on Cloudflare Worke
 ```bash
 # 1. Install dependencies
 npm install
-
-# 2. Run locally (create .dev.vars first — see below)
-npm run dev
-
-# 3. Deploy to Cloudflare Workers
-npm run deploy
 ```
 
-After deploy, take the printed Worker URL, append `/webhook` (e.g. `https://hono-line-bot-template.YOUR-SUBDOMAIN.workers.dev/webhook`), and paste it into the **Webhook URL** field of your LINE Developers Console channel. Enable the webhook.
+#### Run locally
+
+Prerequisite: create `.dev.vars` with your LINE channel access token and channel secret (see [Two required secrets](#two-required-secrets)).
+
+```bash
+cp .dev.vars.example .dev.vars
+# Edit .dev.vars and paste real values
+
+npm run dev
+```
+
+#### Deploy to Cloudflare Workers
+
+Prerequisites:
+
+1. **Authenticate with Cloudflare** (the first wrangler command opens a browser for OAuth):
+
+   ```bash
+   npx wrangler login
+   ```
+
+2. **Upload both secrets to your Cloudflare account** (production does *not* read `.dev.vars`):
+
+   ```bash
+   npx wrangler secret put LINE_CHANNEL_ACCESS_TOKEN
+   npx wrangler secret put LINE_CHANNEL_SECRET
+   ```
+
+   Each prompts for the value — paste and press Enter. See [Two required secrets](#two-required-secrets) for details.
+
+   > Note: secrets are attached to a *deployed* Worker, so in practice you'll `npm run deploy` once first; until the secrets are set, webhook calls will return `401`. After setting them, redeploy or just retrigger. Alternatively you can pre-create them via the Dashboard's Variables and Secrets page.
+
+3. Deploy:
+
+   ```bash
+   npm run deploy
+   ```
+
+After deploy, take the printed Worker URL, append `/webhook` (e.g. `https://hono-line-bot-template.YOUR-SUBDOMAIN.workers.dev/webhook`), and paste it into the **Webhook URL** field of your LINE Developers Console channel. Enable the webhook. Click **Verify** on that page to confirm signature verification works end-to-end.
 
 ### Two required secrets
 
