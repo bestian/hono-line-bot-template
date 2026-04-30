@@ -176,6 +176,10 @@ type Bindings = {
 }
 ```
 
+### 授權
+
+本專案以 [MIT License](LICENSE) 釋出，可自由用於個人或商業用途。
+
 ---
 
 ## English
@@ -349,3 +353,7 @@ type Bindings = {
   BUCKET: R2Bucket           // R2
 }
 ```
+
+### License
+
+Released under the [MIT License](LICENSE) — free to use for personal or commercial projects.
