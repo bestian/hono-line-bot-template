@@ -53,6 +53,10 @@ async function verifyLineSignature(
   return diff === 0
 }
 
+app.get('/', (c) => {
+  return c.text('Hello World!')
+})
+
 app.post('/webhook', async (c) => {
   console.log('收到 webhook 請求')
 
