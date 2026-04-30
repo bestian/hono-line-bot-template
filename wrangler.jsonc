@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hono-line-bot-template",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // LINE_CHANNEL_ACCESS_TOKEN 與 LINE_CHANNEL_SECRET 應透過
+  // `wrangler secret put` 設定，不要寫入此檔案。
+  //
+  // LINE_CHANNEL_ACCESS_TOKEN and LINE_CHANNEL_SECRET should be set via
+  // `wrangler secret put`, not in this file.
+
+  "vars": {
+    // 可在此放置非機敏的環境變數
+    // Place non-sensitive environment variables here
+    // "EXAMPLE_VAR": "value"
+  }
+}
